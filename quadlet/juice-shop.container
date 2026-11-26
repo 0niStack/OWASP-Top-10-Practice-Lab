@@ -1,0 +1,19 @@
+# Rootless install:
+#   mkdir -p ~/.config/containers/systemd
+#   cp quadlet/juice-shop.container ~/.config/containers/systemd/
+#   systemctl --user daemon-reload && systemctl --user start juice-shop
+[Unit]
+Description=OWASP Juice Shop (local practice lab)
+
+[Container]
+ContainerName=juice-shop
+Image=docker.io/bkimminich/juice-shop
+PublishPort=127.0.0.1:3000:3000
+DropCapability=ALL
+NoNewPrivileges=true
+
+[Service]
+Restart=no
+
+[Install]
+# Intentionally no WantedBy: start the lab manually, don't autostart a vulnerable app.
